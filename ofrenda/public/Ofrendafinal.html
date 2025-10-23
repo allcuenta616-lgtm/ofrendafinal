@@ -1,0 +1,388 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>OFRENDA</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+
+
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+
+   import vela from "./objetos/E1_vela.js";
+   import cru from "./objetos/E2_cru.js";
+   import marco1 from "./objetos/E3_marco1.js";
+   import marco2 from "./objetos/E4_marco2.js";
+   import marco3 from "./objetos/E5_marco3.js";
+   import marco4 from "./objetos/E6_marco4.js";
+   import am from "./objetos/E7_am.js";
+   import bac from "./objetos/E8_bac.js";
+   import wes from "./objetos/E9_wes.js";
+   import sal from "./objetos/E10_sal.js";
+   import copal from "./objetos/E11_copal.js";
+  import agua from "./objetos/E12_agua.js";
+   import xempasuchitl from "./objetos/E13_xemp.js";
+   import calav from "./objetos/E14_calav.js";
+   import pan from "./objetos/E15_pan.js";
+
+    import * as THREE from 'three'; 
+    
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xffffff);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+var sizes = {
+width: window.innerWidth,
+height: window.innerHeight,
+};
+// Tomando el 'canvas' mediante el id 'myCanvas' del HTML para cambiar sus dimensiones
+var canvas = document.getElementById('myCanvas');
+// Evento que se ejecutará al redimensionar 'resize' nuestra ventana
+window.addEventListener('resize', () => {
+// Actualizando los valores del objeto 'sizes' con las medidas internas de la ventana
+sizes.width = window.innerWidth;
+sizes.height = window.innerHeight;
+// Actualización de los valores en la cámara como la relación-aspecto y la
+//matriz de proyección.
+camera.aspect = sizes.width / sizes.height;
+camera.updateProjectionMatrix();
+// Aplicando al render el nuevo tamaño del 'viewport'
+renderer.setSize(sizes.width, sizes.height);
+});
+    //Settings de la cámara
+    camera.position.set(0, 50,200);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    
+var light01 = new THREE.AmbientLight(0xF5C731, .6);
+     scene.add(light01);
+
+var loader = new THREE.TextureLoader();
+var bgTexture = loader.load ('./assets/fondo1.jpg');
+scene.background = bgTexture; 
+
+// Espacio para colocar los objetos
+    //base
+     var geometry1 = new THREE.CylinderGeometry (80,80,25,6);
+    var material1 = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    
+    var mesh1= new THREE.Mesh (geometry1,material1);
+     scene.add (mesh1);
+     mesh1.position.set (2,-1,0);
+     mesh1.rotation.set (0,4.72,0);
+
+//escaleras
+    var geometry2 = new THREE.BoxGeometry (75,10,15);
+    var material2 = new THREE.MeshLambertMaterial ({color:0xB3803E
+, side: THREE.DoubleSide});
+    var mesh2= new THREE.Mesh (geometry2,material2);
+     scene.add (mesh2);
+     mesh2.position.set (0,-8,80);
+
+
+       var geometry2a = new THREE.BoxGeometry (75,10,13);
+    var material2a = new THREE.MeshLambertMaterial ({color:0xD69F57, side: THREE.DoubleSide});
+    var mesh2a= new THREE.Mesh (geometry2a,material2a);
+     scene.add (mesh2a);
+     mesh2a.position.set (0,0,78);
+
+     
+       var geometry2b = new THREE.BoxGeometry (75,10,10);
+    var material2b = new THREE.MeshLambertMaterial ({color:0xE0B680, side: THREE.DoubleSide});
+    var mesh2b= new THREE.Mesh (geometry2b,material2b);
+     scene.add (mesh2b);
+     mesh2b.position.set (0,6.4,75);
+     
+     //barrotes
+     //frente1
+      var geometry3 = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3 = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    
+    var mesh3= new THREE.Mesh (geometry3,material3);
+     scene.add (mesh3);
+     mesh3.position.set (-36,36,67);
+
+     var geometry3a = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3a = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh3a= new THREE.Mesh (geometry3a,material3a);
+     scene.add (mesh3a);
+     mesh3a.position.set (40,36,67);
+     
+     var geometry3b = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3b = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh3b= new THREE.Mesh (geometry3b,material3b);
+     scene.add (mesh3b);
+     mesh3b.position.set (40,36,-67);
+      
+     var geometry3c = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3c = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh3c= new THREE.Mesh (geometry3c,material3c);
+     scene.add (mesh3c);
+     mesh3c.position.set (-36,36,-67);
+
+    var geometry3d = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3d = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh3d= new THREE.Mesh (geometry3d,material3d);
+     scene.add (mesh3d);
+     mesh3d.position.set (-74,36,0);
+
+     var geometry3e = new THREE.CylinderGeometry (2.5,2.5,50,10);
+    var material3e = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh3e= new THREE.Mesh (geometry3e,material3e);
+     scene.add (mesh3e);
+     mesh3e.position.set (76,36,0);
+
+//tapa
+   var geometry4 = new THREE.ConeGeometry (80,30,6);
+    var material4 = new THREE.MeshLambertMaterial ({color:0xAD7149, side: THREE.DoubleSide});
+    var mesh4= new THREE.Mesh (geometry4,material4);
+     scene.add (mesh4);
+     mesh4.position.set (2,76,0);
+     mesh4.rotation.set (0,4.72,0);
+
+      var light2 = new THREE.DirectionalLight (0xF59A31,0.7);
+      light2.position.set(0,0,10);
+      scene.add(light2);
+    //altar
+    var light3 = new THREE.DirectionalLight (0xffffff,0.5);
+      light3.position.set(-100,-100,100);
+
+      scene.add(light3);
+    var geometry5= new THREE.BoxGeometry (80,10,80);
+    var material5 = new THREE.MeshLambertMaterial ({color:0x232323, side: THREE.DoubleSide});
+    var mesh5 = new THREE.Mesh (geometry5,material5);
+    scene.add (mesh5); 
+     mesh5.position.set (2,17,-30);
+
+     var geometry5a= new THREE.BoxGeometry (60,10,60);
+    var material5a = new THREE.MeshLambertMaterial ({color:0x232323, side: THREE.DoubleSide});
+    var mesh5a = new THREE.Mesh (geometry5a,material5a);
+    scene.add (mesh5a);
+     mesh5a.position.set (2,27,-40);
+
+     var geometry5b= new THREE.BoxGeometry (40,10,40);
+    var material5b = new THREE.MeshLambertMaterial ({color:0x232323, side: THREE.DoubleSide});
+    var mesh5b = new THREE.Mesh (geometry5b,material5b);
+    scene.add (mesh5b);
+     mesh5b.position.set (2,37,-50);
+
+
+//OBJETOS
+//velas
+var escenario01= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01);
+escenario01.position.set (-30,0,86);
+escenario01.scale.set (.1,1,.1); 
+
+var escenario01a= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01a);
+escenario01a.position.set (30,0,86);
+escenario01a.scale.set (.1,1,.1); 
+
+var escenario01b= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01b);
+escenario01b.position.set (35,5,82);
+escenario01b.scale.set (.1,1,.1); 
+
+var escenario01c= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01c);
+escenario01c.position.set (30,5,82);
+escenario01c.scale.set (.1,1,.1); 
+
+var escenario01b1= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01b1);
+escenario01b1.position.set (-35,5,82);
+escenario01b1.scale.set (.1,1,.1); 
+
+var escenario01c1= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01c1);
+escenario01c1.position.set (-30,5,82);
+escenario01c1.scale.set (.1,1,.1); 
+
+var escenario01d= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01d);
+escenario01d.position.set (-30,15,73);
+escenario01d.scale.set (.5,1.5,.5); 
+
+var escenario01d1= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01d1);
+escenario01d1.position.set (30,15,73);
+escenario01d1.scale.set (.5,1.5,.5); 
+
+var escenario01e= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01e);
+escenario01e.position.set (35,19,0);
+escenario01e.scale.set (.2,1.5,.2); 
+
+var escenario01e1= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01e1);
+escenario01e1.position.set (-35,19,0);
+escenario01e1.scale.set (.2,1.5,.2); 
+
+var escenario01e2= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01e2);
+escenario01e2.position.set (-40,12,10);
+escenario01e2.scale.set (.2,1.5,.2); 
+
+var escenario01e3= vela ({x:0,y:0,z:0}); 
+scene.add (escenario01e3);
+escenario01e3.position.set (40,12,10);
+escenario01e3.scale.set (.2,1.5,.2); 
+
+//cruz
+var escenario02= cru ({x:0,y:0,z:0}); 
+scene.add (escenario02);
+escenario02.position.set (0,100,0);
+escenario02.scale.set (1.5,1.1,1.5); 
+
+//marco1
+var escenario03= marco1 ({x:0,y:0,z:0}); 
+scene.add (escenario03);
+escenario03.position.set (-18,27,-22);
+escenario03.scale.set (.5,.5,.5); 
+escenario03.rotation.set (0,0.785,0);
+
+var escenario03a= marco2 ({x:0,y:0,z:0}); 
+scene.add (escenario03a);
+escenario03a.position.set (0,27,-22);
+escenario03a.scale.set (.5,.5,.5); 
+
+var escenario03b= marco3 ({x:0,y:0,z:0}); 
+scene.add (escenario03b);
+escenario03b.position.set (20,27,-22);
+escenario03b.scale.set (.5,.5,.5); 
+escenario03b.rotation.set (0,-0.785,0);
+
+
+var escenario03c= marco4 ({x:0,y:0,z:0}); 
+scene.add (escenario03c);
+escenario03c.position.set (0,35,-50);
+escenario03c.scale.set (.8,.8,.8); 
+
+var escenario04= am ({x:0,y:0,z:0}); 
+scene.add (escenario04);
+escenario04.position.set (-15,43,-40);
+escenario04.scale.set (.5,.5,.5);
+
+var escenario04a= am ({x:0,y:0,z:0}); 
+scene.add (escenario04a);
+escenario04a.position.set (0,23,-1);
+escenario04a.scale.set (.5,.5,.5);
+
+var escenario05= bac ({x:0,y:0,z:0}); 
+scene.add (escenario05);
+escenario05.position.set (15,45,-40);
+escenario05.rotation.set (0,3.50,0);
+
+var escenario05a= bac ({x:0,y:0,z:0}); 
+scene.add (escenario05a);
+escenario05a.position.set (-24,25,5);
+escenario05a.rotation.set (0,3.50,0);
+
+//wesito
+var escenario06= wes ({x:0,y:0,z:0}); 
+scene.add (escenario06);
+escenario06.position.set (8.5,34,-15);
+escenario06.scale.set (.7,.7,.7);
+
+var escenario06a= wes ({x:0,y:0,z:0}); 
+scene.add (escenario06a);
+escenario06a.position.set (-12,34,-15);
+escenario06a.scale.set (.7,.7,.7);
+//sal
+var escenario07= sal ({x:0,y:0,z:0}); 
+scene.add (escenario07);
+escenario07.position.set (10,23,-1);
+escenario07.scale.set (.4,.4,.4);
+
+var escenario08= copal ({x:0,y:0,z:0}); 
+scene.add (escenario08);
+escenario08.position.set (-12,23,-1);
+escenario08.scale.set (.4,.4,.4);
+
+var escenario08= agua ({x:0,y:0,z:0}); 
+scene.add (escenario08);
+escenario08.position.set (25,23,-1);
+escenario08.scale.set (.3,.3,.3);
+//pan
+
+var escenario09= xempasuchitl ({x:0,y:0,z:0}); 
+scene.add (escenario09);
+escenario09.position.set (25,25,0);
+escenario09.scale.set (.3,.3,.3);
+
+//calavera
+var escenario010= calav ({x:0,y:0,z:0}); 
+scene.add (escenario010);
+escenario010.position.set (20.10,25,0);
+escenario010.scale.set (.2,.2,.2);
+
+var escenario010a= calav ({x:0,y:0,z:0}); 
+scene.add (escenario010a);
+escenario010a.position.set (-95,25,50);
+escenario010a.scale.set (2,2,2);
+escenario010a.rotation.set (0,0.650,0);
+var escenario010b= calav ({x:0,y:0,z:0}); 
+scene.add (escenario010b);
+escenario010b.position.set (95,25,50);
+escenario010b.scale.set (2,2,2);
+escenario010b.rotation.set (0,-0.650,0);
+
+var escenario011= pan ({x:0,y:0,z:0}); 
+scene.add (escenario011);
+escenario011.position.set (4,33,-15);
+escenario011.scale.set (.5,.5,.5);
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);  
+    function render() {
+
+    //🪄🪄 Animación - 
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>

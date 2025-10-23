@@ -1,0 +1,118 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>sal</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+     import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+    console.log(OrbitControls);
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xffffff);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 0, 20);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+  
+
+// Espacio para colocar los objetos
+  
+    
+    
+      //platito
+      var geometry1 = new THREE.CylinderGeometry  (10,7,2,50,100,50);
+      //var material1 = new THREE.MeshBasicMaterial ({color:0x7D3F07, side: THREE.DoubleSide, Wireframe: true})
+      var texture01 = new THREE.TextureLoader().load("./assets/plato.png");
+       var material3 = new THREE.MeshBasicMaterial ({map:texture01,side:THREE.DoubleSide})
+      var mesh1 = new THREE.Mesh(geometry1, material3);
+      scene.add (mesh1);
+      mesh1.position.set (0,0,0); 
+      mesh1.scale.set (.8,.8,.8);
+
+       var geometry2 = new THREE.CylinderGeometry (7.1,7,1,50);
+      var material2 = new THREE.MeshBasicMaterial ({
+        color:0x7D3F07, side: THREE.DoubleSide, Wireframe: true
+      })
+      var mesh2 = new THREE.Mesh(geometry2, material2);
+      scene.add (mesh2);
+      mesh2.position.set (0,-1.2,0);
+       mesh2.scale.set (.8,.8,.8);
+
+      var geometry2b = new THREE.CylinderGeometry (10,10,.7,50,40,50);
+      var material2b = new THREE.MeshBasicMaterial ({
+        color:0x7D3F07, side: THREE.DoubleSide, Wireframe: true
+      })
+      var mesh2b = new THREE.Mesh(geometry2b, material2b);
+      scene.add (mesh2b);
+      mesh2b.position.set (0,1,0);
+       mesh2b.scale.set (.8,.8,.8);
+      
+
+      //arroz
+      var geometry3 = new  THREE.SphereGeometry (1.5,.5,5,0,3)
+      //var material3 = new THREE.MeshLambertMaterial ({color:0x22C9C9, side: THREE.DoubleSide});
+      var texture1 = new THREE.TextureLoader().load("./assets/sal.jpg");
+       var material3 = new THREE.MeshBasicMaterial ({map:texture1,side:THREE.DoubleSide})
+      var mesh3= new THREE.Mesh (geometry3,material3);
+      scene.add (mesh3);
+      mesh3.position.set (0,-1,0);
+      mesh3.rotation.set (-1.57,0,0);
+      mesh3.scale.set (4,3.5,1);
+      
+      
+    
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>
